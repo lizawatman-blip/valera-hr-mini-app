@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f4f8f1" />
+  <title>Вакансии у Валеры</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    :root { color-scheme: light; --green:#287b55; --green-dark:#1e6243; --mint:#e8f3e9; --ink:#203329; --muted:#718077; --line:#e5ece5; --paper:#fff; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; background:linear-gradient(180deg,#eef6eb 0%,#f8faf6 48%,#f5f8f4 100%); color:var(--ink); font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    .wrap { width:min(100%,520px); margin:0 auto; padding:22px 18px calc(32px + env(safe-area-inset-bottom)); }
+    .top { display:flex; justify-content:space-between; align-items:center; margin:4px 2px 22px; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:750; letter-spacing:-.3px; }
+    .logo { width:42px;height:42px;border-radius:15px;background:#dceede;display:grid;place-items:center;font-size:22px; }
+    .pill { color:var(--green); background:#e5f1e5; border:1px solid #d6e8d7; border-radius:999px; padding:7px 11px; font-size:11px; font-weight:700; }
+    .hero { padding:22px 20px 20px; border-radius:27px; background:linear-gradient(135deg,#dcefdc,#f1f7e9); border:1px solid #dcebdc; overflow:hidden; position:relative; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:750; letter-spacing:.7px; text-transform:uppercase; }
+    h1 { font-size:30px; line-height:1.12; letter-spacing:-1.1px; margin:10px 0 9px; max-width:320px; }
+    .sub { color:#607467; line-height:1.5; font-size:14px; max-width:330px; margin:0; }
+    .hero-art { position:absolute; right:12px; bottom:5px; font-size:76px; opacity:.22; transform:rotate(-9deg); }
+    .section-title { font-size:18px; font-weight:750; margin:24px 2px 12px; letter-spacing:-.3px; }
+    .card { background:var(--paper); border:1px solid var(--line); border-radius:22px; padding:18px; box-shadow:0 7px 24px rgba(35,75,48,.045); margin-bottom:12px; }
+    .card-head { display:flex; align-items:center; gap:12px; margin-bottom:9px; }
+    .ico { width:44px;height:44px;border-radius:15px;display:grid;place-items:center;font-size:22px;background:#e9f4e9; }
+    .ico.blue { background:#edf2fa; }
+    h2 { margin:0; font-size:16px; letter-spacing:-.2px; }
+    .desc { color:var(--muted); font-size:13px; line-height:1.5; margin:0 0 15px; }
+    button, .linkbtn { border:0; border-radius:14px; width:100%; padding:14px 16px; font-size:14px; font-weight:750; cursor:pointer; text-decoration:none; display:block; text-align:center; }
+    .primary { background:var(--green); color:#fff; box-shadow:0 5px 12px rgba(40,123,85,.16); }
+    .primary:active { background:var(--green-dark); }
+    .secondary { background:#edf3ee; color:var(--green-dark); }
+    .foot { text-align:center; color:#91a096; font-size:11px; margin:21px 8px 0; }
+    .screen { display:none; }
+    .screen.active { display:block; }
+    .back { background:transparent; color:var(--green); width:auto; padding:7px 0 14px; text-align:left; }
+    .field { margin:14px 0; }
+    label { display:block; font-size:13px; font-weight:700; margin-bottom:7px; }
+    input, textarea { width:100%; border:1px solid #dfe8df; border-radius:13px; background:#fbfdfb; padding:13px 14px; font:inherit; font-size:14px; color:var(--ink); outline:none; }
+    input:focus, textarea:focus { border-color:#8db99a; box-shadow:0 0 0 3px rgba(40,123,85,.08); }
+    textarea { min-height:145px; resize:vertical; line-height:1.45; }
+    .hint { color:#87948b; font-size:11px; line-height:1.45; margin-top:6px; }
+    .success { text-align:center; padding:34px 20px; }
+    .success-icon { width:66px;height:66px;border-radius:50%;background:#e4f3e6;display:grid;place-items:center;font-size:31px;margin:0 auto 18px; }
+    .success h2 { font-size:22px; margin-bottom:9px; }
+    .success p { color:var(--muted); font-size:14px; line-height:1.5; }
+    button:disabled { opacity:.65; cursor:wait; }
+    .notice { margin-top:14px; border-radius:13px; background:#fff8e8; color:#80652b; padding:11px 12px; font-size:11px; line-height:1.45; }
+    @media (prefers-reduced-motion:no-preference) { .card,button { transition:transform .15s ease, background .15s ease; } button:active { transform:scale(.99); } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div class="brand"><div class="logo">🌿</div><span>Вакансии у Валеры</span></div>
+      <span class="pill">HR-ПОМОЩНИК</span>
+    </header>
+
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">Рады вас видеть</div>
+        <h1>Находим людей. Открываем возможности.</h1>
+        <p class="sub">Вакансии в благотворительности, НКО, социальных проектах и других сферах. Помогаем работодателям и специалистам находить друг друга.</p>
+        <div class="hero-art" aria-hidden="true">🌱</div>
+      </div>
+      <div class="section-title">Чем можем помочь?</div>
+      <article class="card">
+        <div class="card-head"><div class="ico">🗓️</div><h2>Записаться на консультацию</h2></div>
+        <p class="desc">Оставьте заявку через нашу форму. HR-команда получит её и свяжется с вами.</p>
+        <a id="consultLink" class="linkbtn primary" href="#" target="_blank" rel="noopener">Перейти к записи ↗</a>
+      </article>
+      <article class="card">
+        <div class="card-head"><div class="ico blue">💼</div><h2>Предложить вакансию</h2></div>
+        <p class="desc">Отправьте нам информацию о вакансии. Мы проверим её и поставим в очередь на публикацию. Вакансии выходят в канале каждый будний день.</p>
+        <button class="primary" type="button" onclick="showScreen('vacancy')">Добавить вакансию →</button>
+      </article>
+      <p class="foot">Вакансии у Валеры · HR-помощник</p>
+    </section>
+
+    <section id="vacancy" class="screen">
+      <button class="back" type="button" onclick="showScreen('home')">← На главную</button>
+      <div class="hero" style="padding:19px 18px">
+        <div class="eyebrow">Для работодателей</div>
+        <h1 style="font-size:25px">Расскажите о вашей вакансии</h1>
+        <p class="sub">После отправки мы проверим вакансию и опубликуем её в ближайший свободный слот. Новые вакансии появляются в канале каждый будний день.</p>
+      </div>
+      <form class="card" id="vacancyForm" style="margin-top:14px">
+        <div class="field">
+          <label for="vacancyText">Текст вакансии *</label>
+          <textarea id="vacancyText" name="vacancy" required maxlength="10000"
+            placeholder="Вставьте сюда текст вакансии целиком, включая контакты для отклика."></textarea>
+          <div class="hint">Не забудьте указать контакты для отклика: куда заинтересованному кандидату написать или отправить резюме.</div>
+        </div>
+        <button class="primary" id="submitVacancy" type="submit">Отправить вакансию →</button>
+        <div class="notice" id="formNotice" hidden></div>
+      </form>
+    </section>
+
+    <section id="success" class="screen">
+      <div class="card success">
+        <div class="success-icon">✓</div>
+        <h2>Вакансия отправлена!</h2>
+        <p>Спасибо! Мы проверим текст и поставим вакансию в очередь на публикацию в ближайший свободный слот.</p>
+        <button class="primary" type="button" onclick="showScreen('home')">Вернуться на главную</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    // Перед запуском замените значение ниже на публичную ссылку вашей Яндекс Формы.
+    const YANDEX_FORM_URL = 'ВСТАВЬТЕ_ССЫЛКУ_НА_ЯНДЕКС_ФОРМУ';
+    const consultLink = document.getElementById('consultLink');
+    if (YANDEX_FORM_URL.startsWith('https://')) {
+      consultLink.href = YANDEX_FORM_URL;
+    } else {
+      consultLink.addEventListener('click', (event) => {
+        event.preventDefault();
+        alert('Сначала добавьте ссылку на Яндекс Форму в настройках приложения.');
+      });
+    }
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+      if (window.Telegram?.WebApp) window.Telegram.WebApp.HapticFeedback?.impactOccurred('light');
+    }
+    // Вставим сюда URL веб-приложения Apps Script после его безопасного развёртывания.
+    const APPS_SCRIPT_URL = 'ВСТАВЬТЕ_URL_ВЕБ_ПРИЛОЖЕНИЯ_APPS_SCRIPT';
+
+    const vacancyForm = document.getElementById('vacancyForm');
+    const submitButton = document.getElementById('submitVacancy');
+    const formNotice = document.getElementById('formNotice');
+
+    vacancyForm.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!vacancyForm.reportValidity()) return;
+
+      const vacancy = document.getElementById('vacancyText').value.trim();
+      if (!vacancy) return;
+
+      if (!window.Telegram?.WebApp?.initData) {
+        formNotice.textContent = 'Откройте приложение через Telegram, чтобы отправить вакансию.';
+        return;
+      }
+
+      if (!APPS_SCRIPT_URL.startsWith('https://')) {
+        formNotice.textContent = 'Отправка ещё не подключена. Мы завершаем настройку приложения.';
+        return;
+      }
+
+      submitButton.disabled = true;
+      submitButton.textContent = 'Отправляем…';
+      formNotice.textContent = 'Пожалуйста, подождите.';
+
+      try {
+        const body = new URLSearchParams({
+          vacancy,
+          initData: window.Telegram.WebApp.initData
+        });
+
+        // no-cors prevents the browser from exposing the cross-origin response.
+        // A successful fetch dispatch is not proof that Apps Script saved the row.
+        await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' },
+          body: body.toString()
+        });
+
+        showScreen('success');
+        vacancyForm.reset();
+      } catch (error) {
+        formNotice.textContent = 'Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Отправить вакансию →';
+      }
+    });
+    if (window.Telegram?.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
+    }
+  </script>
+</body>
+</html>
